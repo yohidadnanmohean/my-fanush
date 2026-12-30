@@ -154,7 +154,7 @@ function loadBark(){if(!ac||barkAsked)return;barkAsked=true;try{const bin=atob(B
 function bark(){if(!soundOn||!ac)return;if(barkBuf){for(const [at,len] of [[.4,2.2],[2.6,1.9]]){const n=ac.createBufferSource();n.buffer=barkBuf;n.connect(out);n.start(ac.currentTime+at,0,len)}return}for(let d=0;d<3;d++)for(let i=0;i<5;i++){const at=.7+d*.17+i*.55;tone(420-d*70,.13,at,'sawtooth',.3,170);noise(.1,1200,.3,at)}}
 function annoy(v){S.anger+=v;if(S.anger>=100&&!S.end){S.anger=0;S.mob=6;S.stun=5;S.look={x:0,t:6};S.thought=false;mobNoise();hud()}}
 function pay(x,y){const earned=Math.floor(S.score/9),add=earned-S.paid;S.money+=add;S.paid=earned;if(add>0)say('+'+bn(add)+' টাকা',x,y+28)}
-function checkEnd(){if(S.score>=1050)S.won=true;if(S.won)S.end=S.end||3;else if(!S.lamp&&S.charge===null&&S.money<9&&!(S.bmN+S.bonus>0&&S.money>=7)&&!(S.fwN+S.bonus>0&&S.money>=8))S.end=S.end||3}
+function checkEnd(){if(S.score>=1150)S.won=true;if(S.won)S.end=S.end||3;else if(!S.lamp&&S.charge===null&&S.money<9&&!(S.bmN+S.bonus>0&&S.money>=7)&&!(S.fwN+S.bonus>0&&S.money>=8))S.end=S.end||3}
 function land(kind,l){
   const x=l.x,y=Math.min(l.y+10,GROUND);let p=PTS[kind]||0;
   if(p&&kind!=='person'){if(S.lastX!==undefined&&Math.abs(x-S.lastX)<90){p=Math.round(p/2);say('একই জায়গা! অর্ধেক পয়েন্ট',x,y-95)}S.lastX=x}
